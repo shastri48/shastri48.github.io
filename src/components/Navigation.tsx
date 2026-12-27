@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 import { motion } from 'framer-motion';
-import { Menu, X, Home, User, Award, Briefcase, GraduationCap, Code, BookOpen } from 'lucide-react';
+import { Menu, X, Home, User, Award, Briefcase, GraduationCap, Code } from 'lucide-react';
 
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -11,11 +11,10 @@ const Navigation = () => {
   const navItems = useMemo(() => [
     { id: 'home', label: 'Home', icon: Home },
     { id: 'about', label: 'About', icon: User },
-    { id: 'achievements', label: 'Achievements', icon: Award },
+    { id: 'impact', label: 'Impact', icon: Award },
+    { id: 'projects', label: 'Work', icon: Code },
     { id: 'experience', label: 'Experience', icon: Briefcase },
     { id: 'education', label: 'Education', icon: GraduationCap },
-    { id: 'projects', label: 'Projects', icon: Code },
-    { id: 'blog', label: 'Blog', icon: BookOpen },
   ], []);
 
   useEffect(() => {
@@ -88,6 +87,8 @@ const Navigation = () => {
             <div className="md:hidden">
               <motion.button
                 onClick={() => setIsOpen(!isOpen)}
+                aria-label={isOpen ? 'Close menu' : 'Open menu'}
+                aria-expanded={isOpen}
                 className="text-gray-700 dark:text-gray-300"
                 whileTap={{ scale: 0.95 }}
               >

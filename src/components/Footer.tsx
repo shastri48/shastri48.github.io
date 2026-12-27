@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Github, Linkedin, Mail, Phone, MapPin, Heart } from 'lucide-react';
+import { Github, Linkedin, Mail, MapPin, Heart } from 'lucide-react';
 
 const Footer = () => {
   const socialLinks = [
@@ -26,7 +26,7 @@ const Footer = () => {
   const quickLinks = [
     { name: 'About', href: '#about' },
     { name: 'Experience', href: '#experience' },
-    { name: 'Projects', href: '#projects' },
+    { name: 'Work', href: '#projects' },
     { name: 'Education', href: '#education' }
   ];
 
@@ -51,8 +51,7 @@ const Footer = () => {
           >
             <h3 className="text-2xl font-bold mb-4">Abhishek Shastri</h3>
             <p className="text-gray-300 mb-6 leading-relaxed">
-              Frontend Engineer with 7+ years of experience building scalable, high-performance web applications.
-              Passionate about leading teams, driving innovation, and creating exceptional user experiences.
+              Senior frontend engineer working on payments, real-time data and shared component libraries.
             </p>
             <div className="space-y-2 text-gray-300">
               <div className="flex items-center gap-2">
@@ -62,10 +61,6 @@ const Footer = () => {
               <div className="flex items-center gap-2">
                 <Mail size={16} />
                 <span>shastri48@gmail.com</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Phone size={16} />
-                <span>+91 7277891789</span>
               </div>
             </div>
           </motion.div>

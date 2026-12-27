@@ -6,30 +6,31 @@ import { Code, Users, Zap, Target } from 'lucide-react';
 
 const About = () => {
   const skills = [
-    'HTML', 'CSS', 'JavaScript', 'React', 'Redux', 'Express', 'Vue.js', 'Svelte', 'Next.js',
-    'MongoDB', 'Node.js', 'ROR', 'Git', 'S3 & CloudFront', 'Jenkins', 'REST API Development'
+    'TypeScript', 'JavaScript', 'React', 'Next.js', 'Redux', 'Svelte', 'Vue.js', 'HTML', 'CSS',
+    'Component libraries', 'Storybook', 'Web performance', 'Accessibility', 'Webpack',
+    'Jest', 'Playwright', 'Cypress', 'WebSockets', 'Node.js', 'Ruby on Rails', 'AWS S3 & CloudFront'
   ];
 
   const highlights = [
     {
       icon: Code,
-      title: 'Full Stack Expertise',
-      description: 'Proficient in modern web technologies with 7+ years of hands-on experience'
+      title: 'Payments',
+      description: 'Checkout, digital wallets, merchant onboarding and same-day settlement'
     },
     {
       icon: Users,
       title: 'Team Leadership',
-      description: 'Led teams of 10+ engineers, driving development of scalable applications'
+      description: 'Led teams of 10+ engineers as Engineering Lead at Vegrow'
     },
     {
       icon: Zap,
-      title: 'Performance Optimization',
-      description: 'Optimized frontend/backend performance, reducing load times significantly'
+      title: 'Performance',
+      description: 'Cut bundle size from about 30 MB to 12 MB'
     },
     {
       icon: Target,
-      title: 'Innovation Focus',
-      description: 'Passionate about adopting modern technologies and innovative solutions'
+      title: 'Component Libraries',
+      description: 'Shared UI systems that keep products consistent across teams'
     }
   ];
 
@@ -47,7 +48,7 @@ const About = () => {
             About <span className="text-blue-600">Me</span>
           </h2>
           <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-            Passionate Frontend Lead with extensive experience in building scalable web applications
+            Senior frontend engineer in Bangalore, focused on products where speed and reliability matter
           </p>
         </motion.div>
 
@@ -62,19 +63,13 @@ const About = () => {
               My Journey
             </h3>
             <p className="text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">
-              As a Frontend Engineer with 7+ years of experience, I specialize in building scalable and
-              high-performance web applications. My journey has taken me through various roles where
-              I&apos;ve led teams, optimized processes, and delivered innovative solutions.
+              At Cashfree Payments, I lead frontend development for merchant-facing payment products and work on the customer checkout. Recent work includes Google Pay for cards, currency conversion on Apple Pay and accessibility across the payment steps.
             </p>
             <p className="text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">
-              Currently working at Cashfree Payments in Bangalore, I lead frontend development for
-              merchant-facing payment products, building scalable, secure, and high-performance web
-              applications while ensuring best practices and modern technologies are implemented.
+              Before that, I spent almost five years at Vegrow, first as a Senior Software Engineer and then as Engineering Lead. I built a shared component library, a replacement for a third-party CRM and the operations dashboard for banana exports.
             </p>
             <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
-              My expertise spans across the full stack, from frontend frameworks like React and Vue.js 
-              to backend technologies and cloud infrastructure. I believe in continuous learning and 
-              staying updated with the latest industry trends.
+              I started at Drishti, which was later acquired by Apple, building live video and real-time analytics for manufacturing teams. I work mainly in React and TypeScript, and I&apos;ve also used Svelte, Vue.js, Node.js and Ruby on Rails.
             </p>
           </motion.div>
 

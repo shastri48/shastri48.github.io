@@ -2,61 +2,43 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Calendar, MapPin, Users, TrendingUp, Award, Folder, Target, Code } from 'lucide-react';
+import { Calendar, MapPin, TrendingUp, Folder, Code } from 'lucide-react';
 
 const Experience = () => {
   const experiences = [
     {
-      title: 'Software Engineer 3 - Frontend',
+      title: 'Software Engineer 3, Frontend',
       company: 'Cashfree Payments',
       location: 'Bangalore',
       period: 'Apr 2026 - Present',
       type: 'Current Role',
       projects: [
         {
-          name: 'E2E Merchant Onboarding Platform',
-          description: 'Built an end-to-end onboarding platform for merchants covering KYC and compliance workflows',
-          deliverables: [
-            'KYC document upload flow with validation',
-            'OTP verification and bank account validation',
-            'Automated compliance workflows reducing manual review effort'
-          ],
-          myContribution: [
-            'Led frontend development for merchant-facing payment products',
-            'Built the KYC document upload, OTP verification and bank account validation flows',
-            'Implemented automated compliance workflows end-to-end'
-          ],
-          technologies: ['React.js', 'Next.js', 'TypeScript', 'Redux', 'REST APIs']
-        },
-        {
           name: 'Payment Gateway Checkout',
-          description: 'Built a unified checkout solution supporting multiple payment methods with reliability at scale',
-          deliverables: [
-            'Checkout support for Cards, UPI, Net Banking, Wallets and EMI',
-            'Automated retry mechanisms for failed payments',
-            'Improved checkout performance through rendering and API optimizations'
+          contributions: [
+            'Develop the checkout used for cards, UPI, net banking, wallets and EMI',
+            'Built the Google Pay card wallet integration and added currency conversion to Apple Pay, letting international customers choose the currency they pay in',
+            'Improved UPI app selection and offer handling, with fallbacks that avoid an empty payment screen',
+            'Improved accessibility across payment steps with heading structure, page titles, main-content landmarks and zoom support',
+            'Built a configuration-driven seasonal theme system that switches campaigns by date',
+            'Restructured analytics to group related events and prevent data loss on page exit'
           ],
-          myContribution: [
-            'Built the Payment Gateway Checkout solution supporting Cards, UPI, Net Banking, Wallets and EMI',
-            'Implemented robust error handling and automated retry mechanisms for reliability',
-            'Optimized checkout performance through advanced rendering improvements, API optimizations and code splitting'
-          ],
-          technologies: ['React.js', 'Next.js', 'TypeScript', 'Redux', 'REST APIs', 'Storybook', 'Webpack']
+          technologies: ['Svelte', 'TypeScript']
         },
         {
-          name: 'CI/CD Test Automation',
-          description: 'Implemented automation pipelines to ensure code quality and deployment stability',
-          deliverables: [
-            'Unit and UI test automation integrated into CI/CD',
-            'Improved deployment stability and reduced regressions'
+          name: 'Merchant Onboarding',
+          contributions: [
+            'Developed an end-to-end onboarding platform with KYC document upload, OTP verification, bank account validation and automated compliance workflows',
+            'Reduced initial load by deferring third-party SDKs, lazy-loading the app and trimming the initial bundle'
           ],
-          myContribution: [
-            'Implemented comprehensive CI/CD automation pipelines for unit and UI test cases using Jest and Playwright'
-          ],
-          technologies: ['Jest', 'Playwright', 'AWS', 'CI/CD']
+          technologies: ['React', 'TypeScript', 'Webpack']
+        },
+        {
+          name: 'Test Automation',
+          contributions: ['Implemented CI/CD pipelines for unit and UI tests'],
+          technologies: ['Jest', 'Playwright', 'CI/CD']
         }
-      ],
-      technologies: ['React.js', 'Next.js', 'TypeScript', 'Redux', 'REST APIs', 'Storybook', 'Webpack', 'AWS']
+      ]
     },
     {
       title: 'Engineering Lead',
@@ -66,179 +48,79 @@ const Experience = () => {
       type: 'Leadership Role',
       projects: [
         {
+          name: 'Customer Onboarding & Relationship Management',
+          contributions: [
+            'Built the system that replaced a third-party CRM, saving ₹4.5 million a year',
+            'Cut customer onboarding from 1 day to about 8 minutes'
+          ],
+          technologies: ['React', 'Next.js', 'Ruby on Rails', 'AWS']
+        },
+        {
           name: 'Banana Export Operations Dashboard',
-          description: 'Designed and owned a scalable React application for internal export operations teams',
-          deliverables: [
-            'Operations dashboard enabling ~150 container dispatches per week',
-            'Frontend architecture focused on performance, scalability and long-term maintainability'
-          ],
-          myContribution: [
-            'Designed and owned the scalable React application end-to-end for the export operations team',
-            'Contributed to frontend architecture decisions focused on performance and maintainability'
-          ],
-          technologies: ['ReactJs', 'NextJs', 'Storybook', 'Cypress', 'Webpack']
+          contributions: ['Designed and owned a React application that supports about 150 container dispatches per week'],
+          technologies: ['React', 'Next.js', 'Storybook', 'Cypress']
         },
         {
-          name: 'Customer Onboarding & Relationship Management System',
-          description: 'Built an end-to-end CRM system replacing a third-party vendor',
-          deliverables: [
-            'Reduced annual CRM costs by ₹45 lakhs',
-            'Cut customer onboarding time from 1 day to ~8 minutes'
-          ],
-          myContribution: [
-            'Built the end-to-end Customer Onboarding & Relationship Management system replacing a third-party CRM',
-            'Drove the effort that reduced annual costs by ₹45 lakhs and onboarding time from 1 day to ~8 minutes'
-          ],
-          technologies: ['ReactJs', 'NextJs', 'Ruby on Rails', 'AWS S3', 'Cloudfront']
-        },
-        {
-          name: 'AI-Assisted Engineering Velocity Initiative',
-          description: 'Improved engineering velocity through AI-assisted development practices',
-          deliverables: [
-            'Reduced feature delivery time by ~33%',
-            'Maintained high code quality while resolving production issues'
-          ],
-          myContribution: [
-            'Improved engineering velocity by driving AI-assisted development adoption (Windsurf, Claude AI)',
-            'Reduced feature delivery time by ~33% while maintaining high code quality and resolving production issues'
-          ],
-          technologies: ['Windsurf', 'Claude AI', 'ReactJs', 'Ruby on Rails']
+          name: 'AI-assisted Development',
+          contributions: ['Drove adoption of AI-assisted development, reducing feature delivery time by about 33%'],
+          technologies: ['Windsurf', 'Claude']
         }
-      ],
-      technologies: ['ReactJs', 'NextJs', 'Storybook', 'Cypress', 'Webpack', 'Ruby on Rails', 'Jenkins', 'AWS S3', 'Cloudfront']
+      ]
     },
     {
       title: 'Senior Software Engineer',
       company: 'Vegrow',
       location: 'Bangalore',
-      period: 'May 2021 - July 2024',
+      period: 'May 2021 - Jul 2024',
       type: 'Senior Role',
       projects: [
         {
-          name: 'B2B Payments & Delivery Platform',
-          description: 'Owned end-to-end webapp development for business-critical B2B applications',
-          deliverables: [
-            'Instant payment collection and same-day (EOD) settlements',
-            'Last Mile Delivery workflows reducing payment cycles from 3-7 days to same day'
+          name: 'Shared Component Library',
+          contributions: [
+            'Built and standardized a component library and composable UI system',
+            'Reduced bundle size from about 30 MB to 12 MB and gave teams a consistent UX'
           ],
-          myContribution: [
-            'Owned end-to-end webapps development for business-critical B2B applications',
-            'Built scalable React UI and a composable architecture enabling instant payment collection, same-day settlements and Last Mile Delivery workflows'
-          ],
-          technologies: ['ReactJs', 'NextJs', 'Ruby on Rails', 'AWS S3', 'Cloudfront']
+          technologies: ['React', 'Storybook']
         },
         {
-          name: 'Internal Frontend Component Library',
-          description: 'Built and standardized a shared component library and composable UI system',
-          deliverables: [
-            'Reduced bundle size from ~30MB to ~12MB',
-            'Consistent UX across applications and faster feature development across teams'
+          name: 'B2B Payments & Delivery',
+          contributions: [
+            'Owned web applications for instant payment collection, same-day settlement and last-mile delivery',
+            'Reduced payment cycles from 3–7 days to same day'
           ],
-          myContribution: [
-            'Built and standardized a shared component library and composable UI system',
-            'Reduced bundle size from ~30MB to ~12MB, improving load times and ensuring consistent UX across applications'
-          ],
-          technologies: ['React', 'JavaScript', 'Storybook', 'CSS-in-JS']
+          technologies: ['React', 'Next.js', 'Ruby on Rails', 'AWS']
         },
         {
-          name: 'CI/CD Pipeline & Deployment Infrastructure',
-          description: 'Optimized frontend build, deployment and runtime performance',
-          deliverables: [
-            'Reduced deployment time from ~30 minutes to ~4 minutes with zero downtime',
-            'Efficient REST API integrations with robust async workflows and error handling'
+          name: 'Build & Deployment',
+          contributions: [
+            'Cut deployment time from about 30 minutes to 4 minutes with zero downtime through Webpack configuration, code splitting and CI improvements'
           ],
-          myContribution: [
-            'Optimized frontend build, deployment and runtime performance through advanced Webpack configuration, code splitting and CI pipeline improvements',
-            'Ensured efficient REST API integrations with robust async workflows, error handling and improved runtime stability'
-          ],
-          technologies: ['Jenkins', 'AWS S3', 'CloudFront', 'Webpack']
+          technologies: ['Webpack', 'Jenkins', 'AWS']
         }
-      ],
-      technologies: ['ReactJs', 'NextJs', 'Webpack', 'Ruby on Rails', 'Jenkins', 'AWS S3', 'Cloudfront']
+      ]
     },
     {
-      title: 'Staff Software Engineer',
-      company: 'Drishti (Acq. by Apple)',
+      title: 'Member of Technical Staff',
+      company: 'Drishti (acquired by Apple)',
       location: 'Bangalore',
       period: 'Feb 2019 - Apr 2021',
-      type: 'Senior Role',
+      type: 'Engineering Role',
       projects: [
         {
-          name: 'Real-time Video Analytics Platform',
-          description: 'Built an end-to-end analytics platform for extracting insights from live video streams',
-          deliverables: [
-            'Real-time video processing system handling 50+ concurrent streams',
-            'Analytics dashboard with interactive visualizations',
-            'Machine learning pipeline for automated anomaly detection'
+          name: 'Real-time Video Analytics',
+          contributions: [
+            'Built a custom live video player with Shaka Player',
+            'Built real-time analytics and monitoring interfaces using WebSockets for live data and amCharts for visualization',
+            'Worked with the machine learning team to present computer vision insights'
           ],
-          myContribution: [
-            'Build a custom live video player using Shaka Player with all flexibilities',
-            'Developed WebSocket-based real-time live video streaming',
-            'Collaborated with ML team to integrate computer vision models and present insights'
-          ],
-          technologies: ['WebSocket', 'FFmpeg', 'AmCharts', 'Vue.js', 'Shaka Player']
+          technologies: ['React', 'Vue.js', 'WebSockets', 'amCharts', 'Shaka Player']
         },
         {
-          name: 'Interactive Operations monitoring dashboard',
-          description: 'Created comprehensive monitoring and control interface for manufacturing operations',
-          deliverables: [
-            'Interactive maps and charts for real-time monitoring',
-            'Live video streaming integration with low latency',
-            'Alert system with automated notifications'
-          ],
-          myContribution: [
-            'Designed and implemented the entire frontend architecture in Vue.js',
-            'Integrated live video streaming with custom controls',
-            'Built responsive data visualization components'
-          ],
-          technologies: ['Vue.js', 'Socket.io', 'JavaScript', 'AmCharts']
-        },
-        {
-          name: 'Interactive Annotation tool using Pybossa',
-          description: 'Created an interactive annotation tool using Pybossa for AI/ML applications',
-          deliverables: [
-            'Interactive annotation tool for AI/ML applications using Pybossa',
-            'Frontend using Vue.js',
-            'Backend using Python'
-          ],
-          myContribution: [
-            'Designed and implemented the entire frontend architecture in Vue.js',
-            'Contribute to the backend using Python in Pybossa',
-            'Built responsive data visualization components'
-          ],
-          technologies: ['Vue.js', 'Python', 'Pybossa', 'JavaScript', 'AmCharts']
+          name: 'Annotation Tool',
+          contributions: ['Built the frontend of an annotation tool for machine learning data, and contributed to its Python backend'],
+          technologies: ['Vue.js', 'Python', 'PyBossa']
         }
-      ],
-      technologies: ['WebSocket', 'Analytics Platform', 'Real-time Data', 'Interactive Charts', 'Video Streaming', 'Vue.js', 'Python', 'Pybossa', 'JavaScript', 'AmCharts']
-    },
-    {
-      title: 'Networking Intern',
-      company: 'TCS',
-      location: 'Patna',
-      period: 'Aug 2018 - Dec 2018',
-      type: 'Internship',
-      projects: [
-        {
-          name: 'Network Security',
-          description: 'Had a hands on experience in Network Security handeling TCS internal applications',
-          deliverables: [
-            'Hands on experience in Network Security handeling TCS internal applications'
-          ],
-          myContribution: [
-            'Hands on experience in Network Security handeling TCS internal applications'
-          ],
-          technologies: ['Network Security']
-        }
-      ],
-      technologies: ['Network Security']
-    }
-  ];
-
-  const certifications = [
-    {
-      name: 'ALTCAMPUS',
-      description: 'Fullstack web development course',
-      icon: Award
+      ]
     }
   ];
 
@@ -256,7 +138,7 @@ const Experience = () => {
             Work <span className="text-blue-600">Experience</span>
           </h2>
           <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-            My professional journey building scalable applications and leading high-performing teams
+            Payments, operations and real-time products since 2019
           </p>
         </motion.div>
 
@@ -324,40 +206,16 @@ const Experience = () => {
                             <Code size={18} className="text-green-600" />
                             {project.name}
                           </h5>
-                          <p className="text-gray-600 dark:text-gray-300 mb-4">{project.description}</p>
                         </div>
 
-                        <div className="grid md:grid-cols-2 gap-6 mb-4">
-                          <div>
-                            <h6 className="text-sm font-semibold text-gray-900 dark:text-white mb-3 flex items-center gap-2">
-                              <Target size={16} className="text-blue-600" />
-                              Project Deliverables
-                            </h6>
-                            <ul className="space-y-2">
-                              {project.deliverables.map((deliverable, idx) => (
-                                <li key={idx} className="flex items-start gap-2 text-sm text-gray-600 dark:text-gray-300">
-                                  <div className="w-1.5 h-1.5 bg-blue-600 rounded-full mt-2 flex-shrink-0" />
-                                  <span>{deliverable}</span>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-
-                          <div>
-                            <h6 className="text-sm font-semibold text-gray-900 dark:text-white mb-3 flex items-center gap-2">
-                              <Users size={16} className="text-green-600" />
-                              My Contribution
-                            </h6>
-                            <ul className="space-y-2">
-                              {project.myContribution.map((contribution, idx) => (
-                                <li key={idx} className="flex items-start gap-2 text-sm text-gray-600 dark:text-gray-300">
-                                  <div className="w-1.5 h-1.5 bg-green-600 rounded-full mt-2 flex-shrink-0" />
-                                  <span>{contribution}</span>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                        </div>
+                        <ul className="space-y-2 mb-4">
+                          {project.contributions.map((contribution, idx) => (
+                            <li key={idx} className="flex items-start gap-2 text-gray-600 dark:text-gray-300">
+                              <div className="w-1.5 h-1.5 bg-green-600 rounded-full mt-2.5 flex-shrink-0" />
+                              <span>{contribution}</span>
+                            </li>
+                          ))}
+                        </ul>
 
                         <div>
                           <h6 className="text-sm font-semibold text-gray-900 dark:text-white mb-2">
@@ -378,54 +236,10 @@ const Experience = () => {
                     ))}
                   </div>
                 </div>
-
-                <div>
-                  <h4 className="text-lg font-semibold text-gray-900 dark:text-white mb-3">
-                    Technologies Used
-                  </h4>
-                  <div className="flex flex-wrap gap-2">
-                    {exp.technologies.map((tech, idx) => (
-                      <span
-                        key={idx}
-                        className="bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300 px-3 py-1 rounded-full text-sm font-medium"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
               </div>
             </motion.div>
           ))}
         </div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="mt-16"
-        >
-          <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-8 text-center">
-            Certifications
-          </h3>
-          <div className="flex justify-center">
-            {certifications.map((cert, index) => {
-              const Icon = cert.icon;
-              return (
-                <motion.div
-                  key={index}
-                  className="bg-gradient-to-r from-blue-600 to-purple-600 rounded-xl p-6 text-white text-center max-w-md"
-                  whileHover={{ scale: 1.05 }}
-                >
-                  <Icon size={48} className="mx-auto mb-4" />
-                  <h4 className="text-xl font-bold mb-2">{cert.name}</h4>
-                  <p className="opacity-90">{cert.description}</p>
-                </motion.div>
-              );
-            })}
-          </div>
-        </motion.div>
       </div>
     </section>
   );

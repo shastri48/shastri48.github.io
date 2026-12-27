@@ -9,29 +9,18 @@ const Education = () => {
     {
       degree: 'B.Tech',
       field: 'Computer Science and Engineering',
-      institution: 'K.K COLLEGE OF ENGG & MGMT.',
+      institution: 'K.K. College of Engineering & Management, Aryabhatta Knowledge University',
       period: '2014-2018',
       location: 'India',
-      type: 'Bachelor\'s Degree',
-      description: 'Focused on computer science fundamentals, software engineering principles, and modern programming practices.'
+      type: 'Bachelor\'s Degree'
     },
     {
-      degree: 'Intermediate (12th)',
-      field: 'Central Board of Secondary Education (CBSE)',
-      institution: 'SAINIK SCHOOL GOPALGANJ',
-      period: '2011-2013',
+      degree: 'Full-stack web development course',
+      field: 'Web Development',
+      institution: 'AltCampus',
+      period: '',
       location: 'India',
-      type: 'Secondary Education',
-      description: 'Strong foundation in mathematics, science, and analytical thinking that shaped my problem-solving approach.'
-    },
-    {
-      degree: 'Matriculation (10th)',
-      field: 'Central Board of Secondary Education (CBSE)',
-      institution: 'SAINIK SCHOOL GOPALGANJ',
-      period: '2006-2011',
-      location: 'India',
-      type: 'Secondary Education',
-      description: 'Built early academic discipline and a strong foundation across core subjects.'
+      type: 'Course'
     }
   ];
 
@@ -48,9 +37,6 @@ const Education = () => {
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
             My <span className="text-blue-600">Education</span>
           </h2>
-          <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-            Academic foundation that built my technical expertise and problem-solving skills
-          </p>
         </motion.div>
 
         <div className="space-y-8">
@@ -94,19 +80,18 @@ const Education = () => {
                         <Book size={16} />
                         <span className="font-medium">{edu.institution}</span>
                       </div>
+                      {edu.period && (
                       <div className="flex items-center gap-2">
                         <Calendar size={16} />
                         <span>{edu.period}</span>
                       </div>
+                      )}
                       <div className="flex items-center gap-2">
                         <MapPin size={16} />
                         <span>{edu.location}</span>
                       </div>
                     </div>
 
-                    <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
-                      {edu.description}
-                    </p>
                   </div>
                 </div>
               </div>
@@ -120,24 +105,6 @@ const Education = () => {
             </motion.div>
           ))}
         </div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.5 }}
-          viewport={{ once: true }}
-          className="mt-16 text-center"
-        >
-          <div className="bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl p-8 text-white">
-            <GraduationCap size={48} className="mx-auto mb-4" />
-            <h3 className="text-2xl font-bold mb-4">Continuous Learning</h3>
-            <p className="text-lg opacity-90 max-w-3xl mx-auto">
-              Beyond formal education, I believe in lifelong learning. I regularly take online courses, 
-              attend tech conferences, and stay updated with the latest industry trends and technologies 
-              to ensure my skills remain cutting-edge.
-            </p>
-          </div>
-        </motion.div>
       </div>
     </section>
   );

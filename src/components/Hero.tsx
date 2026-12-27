@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ChevronDown, MapPin, Mail, Phone, Eye } from 'lucide-react';
+import { ChevronDown, MapPin, Mail, Eye } from 'lucide-react';
 import Image from 'next/image';
 import PDFViewer from './PDFViewer';
 
@@ -64,7 +64,7 @@ const Hero = () => {
             transition={{ duration: 0.8, delay: 0.4 }}
             className="text-xl md:text-2xl text-gray-600 dark:text-gray-300 mb-2"
           >
-            SOFTWARE ENGINEER 3 - FRONTEND
+            Senior Frontend Engineer
           </motion.p>
 
           <motion.p
@@ -73,9 +73,8 @@ const Hero = () => {
             transition={{ duration: 0.8, delay: 0.6 }}
             className="text-lg text-gray-500 dark:text-gray-400 mb-8 max-w-3xl mx-auto"
           >
-            Frontend Engineer with 7+ years of experience building scalable, high-performance web applications
-            using React, Ruby on Rails, and Node.js, with a strong focus on quality, reliability, and
-            AI-assisted productivity.
+            I build payment checkouts, real-time interfaces and shared component libraries with React,
+            Svelte and TypeScript. 7+ years of experience, currently at Cashfree Payments.
           </motion.p>
 
           <motion.div
@@ -90,11 +89,7 @@ const Hero = () => {
             </div>
             <div className="flex items-center gap-2">
               <Mail size={16} />
-              <span>shastri48@gmail.com</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <Phone size={16} />
-              <span>+91 7277891789</span>
+              <a href="mailto:shastri48@gmail.com" className="hover:underline">shastri48@gmail.com</a>
             </div>
           </motion.div>
 
@@ -166,6 +161,7 @@ const Hero = () => {
 
           <motion.button
             onClick={scrollToAbout}
+            aria-label="Scroll to About"
             className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
             animate={{ y: [0, 10, 0] }}
             transition={{ duration: 2, repeat: Infinity }}

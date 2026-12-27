@@ -2,187 +2,113 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ExternalLink, Github, Code } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 
 const Projects = () => {
-  const projects = [
+  const caseStudies = [
     {
-      title: 'JSON Editor',
-      description: 'Built a JSON editor with Vue.js. Features include real-time JSON validation, JSON schema generation, and JSON data visualization.',
-      technologies: ['Vue.js', 'Github'],
-      category: 'Frontend',
-      icon: Code,
-      github: 'https://github.com/shastri48/vue-json-editor',
-      demo: '#',
-      color: 'from-blue-500 to-cyan-500'
+      title: 'A shared component library for several apps',
+      company: 'Vegrow',
+      problem: 'Several applications needed a consistent interface, and bundle size had reached about 30 MB.',
+      work: 'Built and standardized a component library and composable UI system, documented in Storybook.',
+      result: 'Bundle size fell to about 12 MB, and teams got a consistent UX.',
+      technologies: ['React', 'Storybook', 'Webpack']
     },
     {
-      title: 'Real-time data Encryption Dashboard',
-      description: 'Developed a data encryption/decryption dashboard with live data visualisation',
-      technologies: ['React', 'cryptr', 'Node-sass', 'Github'],
-      category: 'Frontend',
-      icon: Code,
-      github: 'https://github.com/shastri48/encrypto',
-      demo: 'http://encrypto.now.sh',
-      color: 'from-purple-500 to-pink-500'
+      title: 'Replacing a third-party CRM',
+      company: 'Vegrow',
+      problem: 'Onboarding a customer took a full day and depended on a paid third-party CRM.',
+      work: 'Built a customer onboarding and relationship management system in-house, across the frontend and backend.',
+      result: 'Onboarding dropped to about 8 minutes, saving the company ₹4.5 million a year.',
+      technologies: ['React', 'Next.js', 'Ruby on Rails']
     },
     {
-      title: 'Nodemailer',
-      description: 'Built a nodemailer with Node.js.',
-      technologies: ['Node.js', 'Github'],
-      category: 'Backend',
-      icon: Code,
-      github: 'https://github.com/shastri48/nodemailer',
-      demo: '#',
-      color: 'from-green-500 to-emerald-500'
+      title: 'Live video for manufacturing teams',
+      company: 'Drishti',
+      problem: 'Manufacturing teams needed to follow operations through live video and data.',
+      work: 'Built a custom video player with Shaka Player, plus monitoring views fed by WebSockets. Profiled them with Lighthouse and Webpack Bundle Analyzer.',
+      result: 'Live video, real-time data and charts in one monitoring interface.',
+      technologies: ['React', 'Vue.js', 'WebSockets', 'Shaka Player', 'amCharts']
     }
   ];
 
-  const categories = ['All', 'Frontend', 'Backend'];
-  const [activeCategory, setActiveCategory] = React.useState('All');
-
-  const filteredProjects = activeCategory === 'All' 
-    ? projects 
-    : projects.filter(project => project.category === activeCategory);
+  const sideProjects = [
+    {
+      title: 'Frontend Ladder',
+      description: 'Learn frontend from the browser up, with interactive visuals and runnable challenges.',
+      url: 'https://frontend-ladder.vercel.app'
+    },
+    {
+      title: 'TinyTots',
+      description: 'Play-based learning games for young children, built as a mobile-first PWA.',
+      url: 'https://tinytots-rosy.vercel.app'
+    }
+  ];
 
   return (
     <section id="projects" className="py-20 bg-white dark:bg-gray-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
+        <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
-            My <span className="text-blue-600">Projects</span>
+            Selected <span className="text-blue-600">Work</span>
           </h2>
-          <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto mb-8">
-            A showcase of my technical expertise through various projects and contributions
+          <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+            Three problems I worked on, and what changed
           </p>
-
-          {/* Category Filter */}
-          <div className="flex flex-wrap justify-center gap-3 mb-12">
-            {categories.map((category) => (
-              <motion.button
-                key={category}
-                onClick={() => setActiveCategory(category)}
-                className={`px-6 py-2 rounded-full font-medium transition-all duration-300 ${
-                  activeCategory === category
-                    ? 'bg-blue-600 text-white shadow-lg'
-                    : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'
-                }`}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                {category}
-              </motion.button>
-            ))}
-          </div>
-        </motion.div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredProjects.map((project, index) => {
-            const Icon = project.icon;
-            return (
-              <motion.div
-                key={project.title}
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                viewport={{ once: true }}
-                whileHover={{ y: -10 }}
-                className="bg-gray-50 dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300"
-              >
-                <div className={`h-2 bg-gradient-to-r ${project.color}`}></div>
-                
-                <div className="p-8">
-                  <div className="flex items-center justify-between mb-4">
-                    <div className={`w-12 h-12 rounded-full bg-gradient-to-r ${project.color} flex items-center justify-center`}>
-                      <Icon className="text-white" size={24} />
-                    </div>
-                    <span className="bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300 px-3 py-1 rounded-full text-xs font-medium">
-                      {project.category}
-                    </span>
-                  </div>
-
-                  <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3">
-                    {project.title}
-                  </h3>
-
-                  <p className="text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">
-                    {project.description}
-                  </p>
-
-                  <div className="flex flex-wrap gap-2 mb-6">
-                    {project.technologies.map((tech, idx) => (
-                      <span
-                        key={idx}
-                        className="bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-3 py-1 rounded-full text-xs font-medium border border-gray-200 dark:border-gray-600"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="flex gap-4">
-                    <motion.a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2 text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
-                    >
-                      <Github size={16} />
-                      <span className="text-sm font-medium">Code</span>
-                    </motion.a>
-                    <motion.a
-                      href={project.demo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2 text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
-                    >
-                      <ExternalLink size={16} />
-                      <span className="text-sm font-medium">Demo</span>
-                    </motion.a>
-                  </div>
-                </div>
-              </motion.div>
-            );
-          })}
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.5 }}
-          viewport={{ once: true }}
-          className="mt-16 text-center"
-        >
-          <div className="bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl p-8 text-white">
-            <Code size={48} className="mx-auto mb-4" />
-            <h3 className="text-2xl font-bold mb-4">More Projects Coming Soon!</h3>
-            <p className="text-lg opacity-90 max-w-3xl mx-auto mb-6">
-              I&apos;m constantly working on new projects and exploring cutting-edge technologies.
-              Check out my GitHub for the latest updates and contributions.
-            </p>
-            <motion.a
-              href="https://github.com/shastri48"
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          {caseStudies.map((study, index) => (
+            <motion.article
+              key={study.title}
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: index * 0.1 }}
+              viewport={{ once: true }}
+              className="bg-gray-50 dark:bg-gray-800 rounded-2xl p-8 shadow-lg flex flex-col"
+            >
+              <p className="text-sm font-medium text-blue-600 dark:text-blue-400 mb-2">{study.company}</p>
+              <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-6">{study.title}</h3>
+              <dl className="space-y-4 mb-6 flex-1">
+                {[['Problem', study.problem], ['What I did', study.work], ['Result', study.result]].map(([label, text]) => (
+                  <div key={label}>
+                    <dt className="text-sm font-semibold text-gray-900 dark:text-white mb-1">{label}</dt>
+                    <dd className="text-gray-600 dark:text-gray-300 leading-relaxed">{text}</dd>
+                  </div>
+                ))}
+              </dl>
+              <div className="flex flex-wrap gap-2">
+                {study.technologies.map((tech) => (
+                  <span
+                    key={tech}
+                    className="bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-3 py-1 rounded-full text-xs font-medium border border-gray-200 dark:border-gray-600"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </motion.article>
+          ))}
+        </div>
+
+        <h3 className="text-2xl font-bold text-gray-900 dark:text-white mt-16 mb-6">Side projects</h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {sideProjects.map((project) => (
+            <a
+              key={project.title}
+              href={project.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-white text-blue-600 px-6 py-3 rounded-full font-medium hover:bg-gray-100 transition-colors"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
+              className="flex items-start gap-4 rounded-xl border border-gray-200 dark:border-gray-700 p-6 hover:border-blue-600 transition-colors"
             >
-              <Github size={20} />
-              View All Projects
-            </motion.a>
-          </div>
-        </motion.div>
+              <ExternalLink size={20} className="text-gray-600 dark:text-gray-300 mt-1 flex-shrink-0" />
+              <span>
+                <span className="block font-semibold text-gray-900 dark:text-white">{project.title}</span>
+                <span className="block text-gray-600 dark:text-gray-300">{project.description}</span>
+              </span>
+            </a>
+          ))}
+        </div>
       </div>
     </section>
   );

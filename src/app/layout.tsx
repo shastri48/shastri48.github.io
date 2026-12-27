@@ -13,13 +13,13 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Abhishek Shastri - Frontend Lead & Full Stack Engineer",
-  description: "Passionate Frontend Lead with 7+ years of experience in building scalable web applications, enhancing user experiences, and leading teams to drive innovation.",
-  keywords: "Frontend Lead, Full Stack Engineer, React, Next.js, TypeScript, JavaScript, Web Development",
+  title: "Abhishek Shastri - Senior Frontend Engineer",
+  description: "Senior frontend engineer with 7+ years of experience in React and TypeScript, working on payments, real-time data and shared component libraries.",
+  keywords: "Senior Frontend Engineer, React, Next.js, Svelte, TypeScript, Payments, Design Systems, Web Performance",
   authors: [{ name: "Abhishek Shastri" }],
   openGraph: {
-    title: "Abhishek Shastri - Frontend Lead & Full Stack Engineer",
-    description: "Passionate Frontend Lead with 7+ years of experience in building scalable web applications.",
+    title: "Abhishek Shastri - Senior Frontend Engineer",
+    description: "Senior frontend engineer working on payments, real-time data and shared component libraries.",
     type: "website",
   },
 };
